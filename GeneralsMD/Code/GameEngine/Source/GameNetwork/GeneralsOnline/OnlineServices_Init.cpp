@@ -154,8 +154,8 @@ void NGMP_OnlineServicesManager::CaptureScreenshotForProbe(EScreenshotType scree
 enum class EVersionCheckResponseResult : int
 {
 	OK = 0,
-	FAILED = 1,
-	NEEDS_UPDATE = 2
+	NEEDS_UPDATE = 1,
+	FAILED = 2
 };
 
 struct VersionCheckResponse
