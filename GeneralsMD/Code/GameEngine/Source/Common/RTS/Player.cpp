@@ -1640,7 +1640,9 @@ void Player::onUnitCreated( Object *factory, Object *unit )
 
 	// GeneralsOnline @feature sailro 29/08/2026 Give newly completed offensive units a synchronized
 	// chance to become a champion. Humans and AI use separate synchronized chance and capacity rules.
-	if (isPlayableSide()
+	// GeneralsOnline @tweak sailro 06/11/2026 Activate champion assignment after five minutes of game time.
+	if (TheGameLogic->getFrame() >= GENERALS_ONLINE_CHAMPION_UNIT_ACTIVATION_DELAY_SECONDS * LOGICFRAMES_PER_SECOND
+			&& isPlayableSide()
 			&& isPlayerActive()
 			&& isChampionCandidate(factory, unit)
 			&& canAcceptChampion()
