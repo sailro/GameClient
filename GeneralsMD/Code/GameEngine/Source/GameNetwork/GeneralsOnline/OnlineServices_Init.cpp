@@ -154,8 +154,8 @@ void NGMP_OnlineServicesManager::CaptureScreenshotForProbe(EScreenshotType scree
 enum class EVersionCheckResponseResult : int
 {
 	OK = 0,
-	NEEDS_UPDATE = 1,
-	FAILED = 2
+	FAILED = 1,
+	NEEDS_UPDATE = 2
 };
 
 struct VersionCheckResponse
@@ -419,7 +419,10 @@ void NGMP_OnlineServicesManager::StartVersionCheck(std::function<void(bool bSucc
 					NetworkLog(ELogVerbosity::LOG_RELEASE, "VERSION CHECK: Up To Date");
 					fnCallback(true, false);
 				}
-				else if (authResp.result == EVersionCheckResponseResult::NEEDS_UPDATE)
+				else if (authResp.result == EVersionCheckResponseResult::NEEDS_UPDATE
+						|| (authResp.result == EVersionCheckResponseResult::FAILED
+							&& !authResp.patcher_name.empty()
+							&& !authResp.patcher_path.empty()))
 				{
 					NetworkLog(ELogVerbosity::LOG_RELEASE, "VERSION CHECK: Needs Update");
 
