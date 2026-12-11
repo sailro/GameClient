@@ -60,7 +60,8 @@ target_sources(z_generals PRIVATE
     WinMain.h
 )
 
-# Stamp the file version of the runtime this toolset ships, the minimum VCRuntimeCheck.cpp accepts
+# Stamp the runtime family this toolset ships. The separately published Microsoft installer can
+# legitimately have an older patch build than the toolset's local redist while remaining compatible.
 if(MSVC AND NOT IS_VS6_BUILD)
     # cl.exe lives in VC/Tools/MSVC/<ver>/bin/Host<arch>/<arch>
     get_filename_component(_go_vc_dir "${CMAKE_CXX_COMPILER}" DIRECTORY)
@@ -90,9 +91,9 @@ if(MSVC AND NOT IS_VS6_BUILD)
     endif()
 
     if(_go_msvcp_version MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)")
-        message(STATUS "VC++ runtime check requires ${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3} or newer")
+        message(STATUS "VC++ runtime check requires ${CMAKE_MATCH_1}.${CMAKE_MATCH_2} or newer")
         set_source_files_properties(VCRuntimeCheck.cpp PROPERTIES COMPILE_DEFINITIONS
-            "GO_VCREDIST_MAJOR=${CMAKE_MATCH_1};GO_VCREDIST_MINOR=${CMAKE_MATCH_2};GO_VCREDIST_BUILD=${CMAKE_MATCH_3}")
+            "GO_VCREDIST_MAJOR=${CMAKE_MATCH_1};GO_VCREDIST_MINOR=${CMAKE_MATCH_2};GO_VCREDIST_BUILD=0")
     else()
         message(WARNING "Could not read the toolset's msvcp140.dll version, the VC++ runtime check falls back to the compiler version")
     endif()
